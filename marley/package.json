@@ -1,0 +1,14 @@
+{
+  "name": "charcoal-portrait",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "capture": "node tools/capture.mjs",
+    "perf": "node tools/perf.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1",
+    "terser": "^5.51.4"
+  }
+}
