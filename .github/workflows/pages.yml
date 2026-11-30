@@ -1,0 +1,80 @@
+# Rebuilds every POC from source and deploys the gallery to GitHub Pages.
+# Published site: https://nartawak.github.io/3d-pocs/
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; never cancel a deployment that is already running.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: '*/package-lock.json'
+
+      # A POC is any top-level directory that contains a package.json.
+      - name: Build every POC
+        run: |
+          set -euo pipefail
+          for pkg in */package.json; do
+            dir="$(dirname "$pkg")"
+            echo "::group::Build $dir"
+            (cd "$dir" && npm ci && npm run build)
+            echo "::endgroup::"
+          done
+
+      # Publish only the deliverables: the gallery page, and per POC its
+      # index.html and screenshots/ (no src/, tools/, node_modules/, reports).
+      - name: Assemble _site
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site
+          cp index.html _site/
+          for pkg in */package.json; do
+            dir="$(dirname "$pkg")"
+            mkdir -p "_site/$dir"
+            cp "$dir/index.html" "_site/$dir/"
+            cp -R "$dir/screenshots" "_site/$dir/"
+          done
+          touch _site/.nojekyll
+          find _site -type f | sort
+          du -sh _site
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
