@@ -37,7 +37,7 @@ A head modelled with signed distance fields (SDF) and then meshed, rendered as c
 
 ### `citadel-fantasy/` — citadel in a gorge
 
-A limestone gorge in late-afternoon sun with a colossal citadel: a great coffered arch, cliff palaces, a terraced town, a bridge, a waterfall, a river, vegetation, and animated clouds, birds and boats. Free camera (WASD + mouse, Q/E to go down/up, Shift to speed up) and a scripted 60 s fly-through. Culling and LOD selection run in a compute shader; indirect draws are replayed from render bundles.
+A limestone gorge in late-afternoon sun with a colossal citadel: a great coffered arch, cliff palaces, a terraced town, a bridge, a waterfall, a river, vegetation, and animated clouds, birds and boats. Free camera (WASD + mouse, Q/E to go up/down, Shift to speed up), a scripted 60 s fly-through (F) and performance stats (H). Culling and LOD selection run in a compute shader; indirect draws are replayed from render bundles.
 
 - Source image: generated with Midjourney ([view on Midjourney](https://www.midjourney.com/jobs/c1c78827-54e0-454f-9c33-aacfbd59899a?index=0)), copied to [`citadel-fantasy/reference.png`](citadel-fantasy/reference.png) as art direction
 - Original prompt: [`citadel-fantasy/PROMPT.md`](citadel-fantasy/PROMPT.md)
